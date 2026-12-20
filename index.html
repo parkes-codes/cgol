@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Conway's Game of Life Visualizer & Lexicon</title>
+    <title>Fame of Gife</title>
     <meta name="description" content="An interactive Conway's Game of Life visualizer. Explore cellular automata with a rich, handpicked lexicon of famous patterns. Draw, import, and discover the wonders of Life!" />
     <meta name="keywords" content="Conway's Game of Life, Cellular Automaton, Visualization, Patterns, Oscillators, Spaceships, Lexicon, Interactive, Simulator, JavaScript, Automata, Game, Life, Parkes Codes, Parkes, Coding" />
     <meta name="author" content="Parkes Lawrence" />
@@ -11,7 +11,7 @@
     <meta property="og:title" content="Conway's Game of Life Visualizer & Lexicon" />
     <meta property="og:description" content="Interactive visualizer for Conway's Game of Life with a curated lexicon of classic patterns and tools to explore cellular automata in your browser." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://parkes-codes.github.io/website2/GOL" />
+    <meta property="og:url" content="https://parkes-codes.github.io/cgol" />
     <meta property="og:image" content="https://parkes-codes.github.io/website2/images/golthumb.png" />
     <meta property="og:image:type" content="image/png"/>
     <meta property="og:image:width" content="256"/>
@@ -21,8 +21,8 @@
     <meta name="twitter:description" content="Explore Conway's Game of Life in your browser. Draw, simulate, and browse a vast handpicked lexicon of Life patterns!" />
     <meta name="twitter:image" content="https://parkes-codes.github.io/website2/images/golthumb.png"/>
     <link rel="icon" type="image/x-icon" href="https://parkes-codes.github.io/website2/images/icon.ico" />
-  <script type="module" crossorigin src="./assets/index-B2N9heuz.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-ebVQVK-N.css">
+  <script type="module" crossorigin src="./assets/index-DaUyPKqI.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-ek_gnvSv.css">
 </head>
 <body>
  <canvas id="gamecanvas"></canvas>
@@ -32,111 +32,21 @@
  </script>
  <p id="display"></p>
  <p id="display2"></p>
- <div id="display3" style="display: flex; align-items: center; gap: 4px;">
- </div>
+ <div id="display3" style="display: flex; align-items: center; gap: 4px;"></div>
+ <div id="popGraphWrap">
+    <canvas id="popGraph" width="1000" height="400"></canvas>
+    <div id="popResizeHandle" title="Drag to resize"></div>
+</div>
 
 <div id="alerttext"></div>
 <span id="watermark" style="left: 5px; top:5px; position: fixed; z-index: 3; font-size: 10px; opacity: 50%;">Written by <a target = "_blank" href="https://parkes-codes.github.io" tabindex="-1" style="color:#cde">parkes-codes</a> © 2026</span>
 <div id="btnrow">
-
 </div>
 <div id="btnrow2">
 </div>
 <div id="btnrow3">
 </div>
-<div id="controlsMenu" class="bigmenu">
-  <div id="contBack" class="bigmenu-back"></div>
-  <div id="controlsMenu-inner" class="bigmenu-inner">
-    <h2 style="margin-top: -10px">Controls</h2>
-    <h3>Basic Controls:</h3>
-    <p>
-        ◉ Click on a cell to flip its value
-    </p>
-    <p>
-        ◉ You can hold click and draw across the screen
-    </p>
-    <p>
-        ◉ Move the camera with ASWD or arrow keys
-    </p>
-    <p>
-        ◉ Zoom the screen with scroll wheel or the "+" and "-" keys
-    </p>
-    <p>
-        ◉ Press space to start/stop the simulation
-    </p>
-    <p>
-        ◉ Hold Shift to highlight cells and use various hotkeys on them
-    </p>
-    <h3>The Rest</h3>
-    <p>
-        ◉ When paused, use the "t" key to advance 1 tick; Use Y to advance TPT ticks.
-    </p>
-    <p>
-        ◉ Also use the U key to tick the selected pixels.
-    </p>
-    <p>
-        ◉ Command+S to save the current state to slot 1
-    </p>
-    <p>
-        ◉ R key to load saved state
-    </p>
-    <p> 
-        ◉ M key to shift selection by an offset amount
-    </p>
-    <p>
-        ◉ Command R to fully clear board
-    </p>
-    <p>
-        ◉ O key to toggle render optimization
-    </p>
-    <p> 
-        ◉ Z key to recenter the camera
-    </p>
-    <p>
-        ◉ Hold shift while clicking export rle to make it one line.
-    </p>
-    <p>
-        ◉ RightClick on any selected cell to drag the selected and reposition it.
-    </p>
-    <p>
-        ◉ Command C: Copy
-    </p>
-    <p>
-        ◉ Command V: Paste (hold down v to see where it will be placed)
-    </p>
-    <p>
-        ◉ Command D: Rotate 90 Degrees 
-    </p>
-    <p>
-        ◉ Command "," Flip X
-    </p>
-    <p>
-        ◉ Command "." Flip Y
-    </p>
-    <p>
-        ◉ Press Backspace to delete selected cells
-    </p>
-    <p>
-        ◉ F key to place/remove a colored marker at location
-    </p>
-    <p>
-        ◉ Command G to delete all markers placed
-    </p>
-    <p> 
-        ◉ J key to place a marker at all selected pixels
-    </p>
-    <p>
-        ◉ N key to switch between marker colors
-    </p>
-    <p> 
-        ◉ P to convert all markers into live pixels
-    </p>
-    <p> 
-        ◉ L to show a preview of the next generation (orange=birth blue = ded)
-    </p>
-    
-  </div>
-</div>
+<div id="controlsMenu" class="bigmenu"></div>
 <div id="lexicon" class="bigmenu">
 </div>
 <div id="promptMenuContainer">
